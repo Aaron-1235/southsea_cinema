@@ -4,9 +4,9 @@ import 'package:southsea_cinema/views/home_view.dart';
 
 void main() {
   group('App smoke tests', () {
-    testWidgets('App displays MenuScreen as home', (WidgetTester tester) async {
+    testWidgets('App displays HomeView as home', (WidgetTester tester) async {
       await tester.pumpWidget(const SouthseaCinemaApp());
-      expect(find.byType(MenuScreen), findsOneWidget);
+      expect(find.byType(HomeView), findsOneWidget);
       expect(find.text('Movies'), findsOneWidget);
     });
 
