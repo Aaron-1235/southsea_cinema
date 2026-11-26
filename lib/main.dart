@@ -12,7 +12,18 @@ class SouthseaCinemaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: appTitle,
-      home: MenuScreen(),
+      initialRoute: '/',
+      routes: <String, WidgetBuilder>{
+        '/': (BuildContext context) {
+          return const MenuScreen();
+        },
+        // '/basket': (BuildContext context) {
+        //   return const BasketScreen();
+        // },
+        // '/settings': (BuildContext context) {
+        //   return const 
+        // }
+      },
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -28,11 +39,6 @@ class SouthseaCinemaApp extends StatelessWidget {
           elevation: 0,
         ),
       ),
-      initialRoute: '/',
-      routes: {
-        //'/': (context) => const MenuScreen(),
-        //'/listing': (context) => const MovieListing(),
-      },
     );
   }
 }
