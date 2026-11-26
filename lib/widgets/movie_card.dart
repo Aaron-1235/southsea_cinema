@@ -36,6 +36,7 @@ class MovieCard extends StatelessWidget {
                           movie.title,
                           style: const TextStyle(
                             fontSize: 18,
+                            color: cinemaFontWhite,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
