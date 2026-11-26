@@ -28,71 +28,48 @@ class _MovieListingState extends State<MovieListing> {
           elevation: 0,
         ),
         drawer: const NavDrawer(),
-        body: Container(
-          color: cinemaBackground,
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Rush Hour (1998) (15)  ',
-                style: TextStyle(
-                  color: cinemaFontWhite,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                )),
-            SizedBox(height: 20),
-            const Text(
-              'Two people rush to save the president\'s daughter from a gang of criminals.',
-              style: TextStyle(
-                color: cinemaFontWhite,
-                fontSize: 14,
-              ),
-            ),
-            SizedBox(height: 20),
-            const Text(
-              'Southsea Cinema Room',
-              style: TextStyle(
-                color: cinemaFontWhite,
-                fontSize: 14,
-              ),
-            ),
-            const Text(
-              'Thursday 22nd Oct 2026 18:00 - 19:38',
-              style: TextStyle(
-                color: cinemaFontWhite,
-                fontSize: 14,
-              ),
-            ),
-            SizedBox(height: 20),
-            const Text(
-              'Select Quantities (Up to 5 in total)',
-              style: TextStyle(
-                color: cinemaFontWhite,
-                fontSize: 14,
-              ),
-            ),
-            SizedBox(height: 20),
-            const Text(
-              'Tickets',
-              style: TextStyle(
-                color: cinemaFontWhite,
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            Text('$_quantity amount of ticets'),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                if (constraints.maxWidth > 600) {
-                  return Row(
-                    children: [
-                      DropdownMenu<int>(
-                        initialSelection: 0,
-                        onSelected: (value) {
-                          setState(() {
-                            _quantity = value ?? 0;
-                          });
+        body: SingleChildScrollView(
+          child: Container(
+            color: cinemaSurface,
+            margin: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${widget.movie.title.toUpperCase()} (${widget.movie.ageRating})',
+                  style: const TextStyle(
+                    color: cinemaFontWhite,
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Image.asset(widget.movie.posterImagepath, width: 130, fit: BoxFit.cover),
+                const SizedBox(height: 12),
+                const Text('Southsea Cinema Room', style: TextStyle(color: cinemaFontWhite, fontSize: 16)),
+                Text(widget.movie.screeningTime, style: const TextStyle(color: cinemaFontWhite, fontSize: 16)),
+                const SizedBox(height: 12),
+                Text(widget.movie.synopsis, style: const TextStyle(color: cinemaFontWhite, fontSize: 16)),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Tickets (${widget.movie.formattedPrice} each)',
+                      style: const TextStyle(color: cinemaFontWhite, fontSize: 16),
+                    ),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      if (constraints.maxWidth > 600) {
+                        return Row(
+                          children: [
+                            DropdownMenu<int>(
+                              initialSelection: 0,
+                              onSelected: (value) {
+                              setState(() {
+                                _quantity = value ?? 0;
+                            });
                         },
                         dropdownMenuEntries: [
                           DropdownMenuEntry(value: 0, label: '0'),
@@ -103,19 +80,8 @@ class _MovieListingState extends State<MovieListing> {
                           DropdownMenuEntry(value: 5, label: '5'),
                         ],
                       ),
-                      Text(
-                        'Adults (${widget.movie.formattedPrice})',
-                      ),
-                      ElevatedButton(
-                        onPressed: () {
-                          setState(() {
-                            'The number of tickets selected is $_quantity';
-                          });
-                        },
-                        child: const Text('Add to order'),
-                      )
-                    ],
-                  );
+                  ],
+                        );
                 } else {
                   return Column(
                     children: [
@@ -150,6 +116,8 @@ class _MovieListingState extends State<MovieListing> {
               },
             )
           ]),
-        ));
+          ]),
+        )
+      ));
   }
 }
