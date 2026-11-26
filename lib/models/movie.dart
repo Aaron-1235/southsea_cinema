@@ -14,7 +14,8 @@ class Movie {
       required this.ageRating,
       required this.screeningTime,
       required this.ticketPrice,
-      required this.posterImagepath});
+      required this.posterImagepath, 
+      });
 
   String get formattedPrice => '£${ticketPrice.toStringAsFixed(2)}';
 }

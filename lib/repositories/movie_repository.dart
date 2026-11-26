@@ -4,14 +4,14 @@ class MovieRepository {
   List<Movie> getMovies() {
     return const [
       Movie(
-          id: 'the dark knight',
-          title: 'The Dark Knight',
-          synopsis:
-              'The Dark knight folows Batman, Police Lieutenant James Gordon and District Attorney Harvey Dent as they form an alliance to dismantle organised crime in Gotham city, only to have their plans upended by the criminal known as the Joker',
-          ageRating: '18',
-          screeningTime: 'Sunday 5th October  17:30',
-          ticketPrice: 7.50,
-          posterImagepath: 'assets/images/_ (1).jpeg'),
+        id: 'the dark knight',
+        title: 'The Dark Knight',
+        synopsis:
+            'The Dark knight folows Batman, Police Lieutenant James Gordon and District Attorney Harvey Dent as they form an alliance to dismantle organised crime in Gotham city, only to have their plans upended by the criminal known as the Joker',
+        ageRating: '18',
+        screeningTime: 'Sunday 5th October  17:30',
+        ticketPrice: 7.50,
+        posterImagepath: 'assets/images/_ (1).jpeg'),
       Movie(
         id: "ocean's eleven",
         title: "Ocean's Eleven",
