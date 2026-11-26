@@ -60,39 +60,44 @@ class _MovieListingState extends State<MovieListing> {
                       'Tickets (${widget.movie.formattedPrice} each)',
                       style: const TextStyle(color: cinemaFontWhite, fontSize: 16),
                     ),
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      if (constraints.maxWidth > 600) {
-                        return Row(
-                          children: [
-                            DropdownMenu<int>(
-                              initialSelection: 0,
-                              onSelected: (value) {
-                              setState(() {
-                                _quantity = value ?? 0;
-                            });
-                        },
-                        dropdownMenuEntries: [
-                          DropdownMenuEntry(value: 0, label: '0'),
-                          DropdownMenuEntry(value: 1, label: '1'),
-                          DropdownMenuEntry(value: 2, label: '2'),
-                          DropdownMenuEntry(value: 3, label: '3'),
-                          DropdownMenuEntry(value: 4, label: '4'),
-                          DropdownMenuEntry(value: 5, label: '5'),
-                        ],
-                      ),
                   ],
-                        );
-                } else {
-                  return Column(
-                    children: [
-                      DropdownMenu<int>(
-                        initialSelection: 0,
-                        onSelected: (value) {
+                ),
+                  
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  if (constraints.maxWidth > 600) {
+                    return Row(
+                      children: [
+                        DropdownMenu<int>(
+                          initialSelection: 0,
+                          textStyle: const TextStyle(color: cinemaFontWhite),
+                          onSelected: (value) {
                           setState(() {
                             _quantity = value ?? 0;
-                          });
-                        },
+                        });
+                    },
+                    dropdownMenuEntries: [
+                      DropdownMenuEntry(value: 0, label: '0'),
+                      DropdownMenuEntry(value: 1, label: '1'),
+                      DropdownMenuEntry(value: 2, label: '2'),
+                      DropdownMenuEntry(value: 3, label: '3'),
+                      DropdownMenuEntry(value: 4, label: '4'),
+                      DropdownMenuEntry(value: 5, label: '5'),
+                    ],
+                  ),
+                    ],
+                  );
+                  } else {
+                    return Column(
+                      children: [
+                        DropdownMenu<int>(
+                          initialSelection: 0,
+                          textStyle: const TextStyle(color: cinemaFontWhite),
+                          onSelected: (value) {
+                            setState(() {
+                              _quantity = value ?? 0;
+                            });
+                          },
                         dropdownMenuEntries: [
                           DropdownMenuEntry(value: 0, label: '0'),
                           DropdownMenuEntry(value: 1, label: '1'),
@@ -101,12 +106,15 @@ class _MovieListingState extends State<MovieListing> {
                           DropdownMenuEntry(value: 4, label: '4'),
                           DropdownMenuEntry(value: 5, label: '5'),
                         ],
-                      ),
-                      Text('Adults (${widget.movie.formattedPrice})'),
-                      PrimaryButton(
-                        label: 'Order',
-                        onPressed: () {
-                          setState(() {
+                        ),
+                        Text(
+                          'Adults (${widget.movie.formattedPrice})',
+                          style: TextStyle(color: cinemaFontWhite),
+                          ),
+                        PrimaryButton(
+                          label: 'Order',
+                          onPressed: () {
+                            setState(() {
                             'The number of tickets selected is $_quantity';
                           });
                         },
@@ -116,7 +124,7 @@ class _MovieListingState extends State<MovieListing> {
                 }
               },
             )
-          ]),
+            ,
           ]),
         )
       ));
