@@ -107,12 +107,12 @@ class _MovieListingState extends State<MovieListing> {
                           DropdownMenuEntry(value: 5, label: '5'),
                         ],
                         ),
-                        Text(
-                          'Adults (${widget.movie.formattedPrice})',
-                          style: TextStyle(color: cinemaFontWhite),
-                          ),
+                        // Text(
+                        //   'Adults (${widget.movie.formattedPrice})',
+                        //   style: TextStyle(color: cinemaFontWhite),
+                        //   ),
                         PrimaryButton(
-                          label: 'Order',
+                          label: 'Add to Order',
                           onPressed: () {
                             setState(() {
                             'The number of tickets selected is $_quantity';
