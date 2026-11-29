@@ -56,5 +56,41 @@ void main() {
 
       expect(movie.formattedPrice, '£6.00');
     });
+
+    test('JSON conversion preserves every movie field', () {
+      final Map<String, dynamic> data = <String, dynamic>{
+        'id': 'the dark knight',
+        'title': 'The dark knight',
+        'synopsis': 'Batman fights villains',
+        'ageRating': '18',
+        'screeningTime': 'Wednesday 8th October  20:30',
+        'ticketPrice': 6.50,
+        'posterImagepath': "assets/images/Ocean's Eleven.jpeg",
+      };
+
+      final Movie movie = Movie.fromJson(data);
+      expect(movie.id, 'the dark knight');
+      expect(movie.title, 'The dark knight');
+      expect(movie.synopsis, 'Batman fights villains');
+      expect(movie.ageRating, '18');
+      expect(movie.screeningTime, 'Wednesday 8th October  20:30');
+      expect(movie.ticketPrice, 6.50);
+      expect(movie.posterImagepath, "assets/images/Ocean's Eleven.jpeg");
+    });
+
+    test('fromJson accepts a whole-number price', () {
+      final Map<String, dynamic> data = <String, dynamic>{
+        'id': 'the dark knight',
+        'title': 'The dark knight',
+        'synopsis': 'Batman fights villains',
+        'ageRating': '18',
+        'screeningTime': 'Wednesday 8th October  20:30',
+        'ticketPrice': 6,
+        'posterImagepath': "assets/images/Ocean's Eleven.jpeg",
+      };
+      final Movie movie = Movie.fromJson(data);
+      expect(movie.ticketPrice, 6.0);
+      expect(movie.ticketPrice, isA<double>());
+    });
   });
 }
