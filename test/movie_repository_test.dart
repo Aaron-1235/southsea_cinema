@@ -3,6 +3,8 @@ import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
 
 void main() {
+    TestWidgetsFlutterBinding.ensureInitialized();
+
   group('movie repository tests', () {
     test('getMovies returns mock items', () {
       final MovieRepository repository = MovieRepository();
@@ -25,6 +27,17 @@ void main() {
       final Movie? movie = repository.getMovieById('non-existent');
 
       expect(movie, isNull);
+    });
+
+    test('loadMoviesFromAsset reads the bundled JSON menu', () async {
+      final MovieRepository repository = MovieRepository();
+      final List<Movie> movies = 
+          await repository.loadMoviesFromAsset();
+      
+      expect(movies.length, 2);
+      expect(movies[0].id, 'the dark knight');
+      expect(movies[1].id, "ocean's eleven");
+      expect(repository.getMovies(), movies);
     });
   });
 }
