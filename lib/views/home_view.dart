@@ -26,13 +26,13 @@ class _HomeViewState extends State<HomeView> {
   Future<void> _loadMovies() async {
     try {
       final MovieRepository repository = MovieRepository();
-      final List<Movie> sandwiches =
+      final List<Movie> movies =
           await repository.loadMoviesFromAsset();
       if (!mounted) {
         return;
       }
       setState(() {
-        _movies = sandwiches;
+        _movies = movies;
         _loading = false;
       });
     } catch (error) {
