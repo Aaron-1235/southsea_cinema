@@ -13,7 +13,7 @@ const Movie testMovie1 = Movie(
   ageRating: '18',
   screeningTime: 'Sunday 5th October  17:30',
   ticketPrice: 7.50,
-  posterImagepath: 'assets/images/_ (1).jpeg'
+  posterImagepath: 'assets/images/The_dark_knight.jpeg'
 );
 
 const Movie testMovie2 = Movie(

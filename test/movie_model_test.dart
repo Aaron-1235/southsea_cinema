@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:southsea_cinema/models/movie.dart';
 
 void main() {
-  group('Sandwich model tests', () {
+  group('Movie model tests', () {
     test('creates movie instance with given properties', () {
       const movie = Movie(
         id: 'the dark knight',
@@ -12,7 +12,7 @@ void main() {
         ageRating: '18',
         screeningTime: 'Sunday 5th October  17:30',
         ticketPrice: 7.50,
-        posterImagepath: 'assets/images/_ (1).jpeg',
+        posterImagepath: 'assets/images/The_dark_knight.jpeg',
       );
 
       expect(movie.id, 'the dark knight');
@@ -22,7 +22,7 @@ void main() {
       expect(movie.ageRating, '18');
       expect(movie.screeningTime, 'Sunday 5th October  17:30');
       expect(movie.ticketPrice, 7.50);
-      expect(movie.posterImagepath, 'assets/images/_ (1).jpeg');
+      expect(movie.posterImagepath, 'assets/images/The_dark_knight.jpeg');
     });
 
     test(
