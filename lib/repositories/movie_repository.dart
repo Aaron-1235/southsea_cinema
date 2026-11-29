@@ -7,9 +7,9 @@ class MovieRepository {
   List<Movie>? _cachedMovies;
 
   List<Movie> getMovies() {
-    final List<Movie>? cachedSandwiches = _cachedMovies;
-    if (cachedSandwiches != null) {
-      return cachedSandwiches;
+    final List<Movie>? cachedMovies = _cachedMovies;
+    if (cachedMovies != null) {
+      return cachedMovies;
     }
 
     return const [
@@ -21,7 +21,7 @@ class MovieRepository {
         ageRating: '18',
         screeningTime: 'Sunday 5th October  17:30',
         ticketPrice: 7.50,
-        posterImagepath: 'assets/images/_ (1).jpeg'),
+        posterImagepath: 'assets/images/The_dark_knight.jpeg'),
       Movie(
         id: "ocean's eleven",
         title: "Ocean's Eleven",
@@ -36,9 +36,9 @@ class MovieRepository {
   }
 
   Movie? getMovieById(String id) {
-    for (final sandwich in getMovies()) {
-      if (sandwich.id == id) {
-        return sandwich;
+    for (final movie in getMovies()) {
+      if (movie.id == id) {
+        return movie;
       }
     }
     return null;
