@@ -28,6 +28,21 @@ class _BasketViewState extends State<BasketView> {
     );
   }
 
+  Widget _buildHeaderRow() {
+  const TextStyle style =
+      TextStyle(color: cinemaFontWhite, fontWeight: FontWeight.bold);
+  return const Padding(
+    padding: EdgeInsets.symmetric(vertical: 8.0),
+    child: Row(
+      children: [
+        SizedBox(width: 80, child: Text('Item', style: style)),
+        Expanded(child: Text('Details', style: style)),
+        SizedBox(width: 138, child: Text('Price', style: style)),
+      ],
+    ),
+  );
+}
+
   Widget _buildLineItem(CartRepository cart, CartItem item, int index) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -42,12 +57,19 @@ class _BasketViewState extends State<BasketView> {
                   style: const TextStyle(fontWeight: FontWeight.w600, color: cinemaFontWhite),
                 ),
                 const SizedBox(height: 4),
-                Text('£${item.lineTotal.toStringAsFixed(2)}'),
+                Text('£${item.lineTotal.toStringAsFixed(2)}',  style: TextStyle(color: cinemaFontWhite)),
               ],
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.delete_outline, color: Colors.red),
+            style: IconButton.styleFrom(
+              backgroundColor: cinemaBrand,
+              foregroundColor: cinemaFontWhite,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.zero
+              ),
+            ),
+            icon: const Icon(Icons.delete_outline),
             onPressed: () {
               setState(() {
                 cart.removeTickets(index);
@@ -62,7 +84,7 @@ class _BasketViewState extends State<BasketView> {
   Widget _buildTotalRow(String label, String value, {bool emphasise = false}) {
     final TextStyle style;
     if (emphasise) {
-      style = const TextStyle(fontWeight: FontWeight.bold, fontSize: 16);
+      style = const TextStyle(color: cinemaFontWhite, fontWeight: FontWeight.bold, fontSize: 16);
     } else {
       style = const TextStyle(color: cinemaBrand);
     }
@@ -82,8 +104,10 @@ class _BasketViewState extends State<BasketView> {
   Widget _buildBasketList(CartRepository cart, List<CartItem> items) {
     final List<Widget> children = [];
 
-    children.add(const Text('Your basket', style: cinemaHeaderStyle));
+    children.add(const Text('MY ORDER', style: cinemaHeaderStyle));
     children.add(const SizedBox(height: 16));
+
+    children.add(_buildHeaderRow());
 
     for (int index = 0; index < items.length; index++) {
       final CartItem item = items[index];
@@ -114,7 +138,7 @@ class _BasketViewState extends State<BasketView> {
       SizedBox(
         width: double.infinity,
         child: PrimaryButton(
-          label: 'Checkout',
+          label: 'Buy Tickets',
           onPressed: () {
             setState(() {
               cart.clear();
@@ -133,6 +157,7 @@ class _BasketViewState extends State<BasketView> {
         ),
       );
     }
+    
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
