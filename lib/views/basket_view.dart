@@ -28,20 +28,6 @@ class _BasketViewState extends State<BasketView> {
     );
   }
 
-  Widget _buildHeaderRow() {
-  const TextStyle style =
-      TextStyle(color: cinemaFontWhite, fontWeight: FontWeight.bold);
-  return const Padding(
-    padding: EdgeInsets.symmetric(vertical: 8.0),
-    child: Row(
-      children: [
-        SizedBox(width: 80, child: Text('Item', style: style)),
-        Expanded(child: Text('Details', style: style)),
-        SizedBox(width: 138, child: Text('Price', style: style)),
-      ],
-    ),
-  );
-}
 
   Widget _buildLineItem(CartRepository cart, CartItem item, int index) {
     return Padding(
@@ -107,7 +93,6 @@ class _BasketViewState extends State<BasketView> {
     children.add(const Text('MY ORDER', style: cinemaHeaderStyle));
     children.add(const SizedBox(height: 16));
 
-    children.add(_buildHeaderRow());
 
     for (int index = 0; index < items.length; index++) {
       final CartItem item = items[index];
